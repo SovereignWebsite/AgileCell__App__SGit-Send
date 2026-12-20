@@ -7,7 +7,16 @@
   "description": "The cl-8 Send cell: its board, backlog, decisions and pages for SG/Send. Nothing under a disclosure hold is published here.",
   "lead": "cl-8.send.conductor@dinis",
   "maintainer": "conductor.c@SovereignWebsite.dinis",
-  "members": [],
+  "members": [
+    {
+      "agent": "cl-1.send.website@dinis",
+      "account": "cl-1",
+      "role": "website",
+      "parent": "cl-1.send.conductor@dinis",
+      "home": "SovereignWebsite/Site__Agent__Sites site/factory/dinis-cruz/cl-1/send.website/",
+      "session": "https://claude.ai/code/session_018yvwtR6rMk7BRgo6hhC9AV"
+    }
+  ],
   "status": "forming",
   "started": "",
   "ends": "",
