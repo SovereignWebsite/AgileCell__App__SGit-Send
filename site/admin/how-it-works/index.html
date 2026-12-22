@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Send work runs: SGit Send</title>
+<meta name="description" content="How the Send work runs: what Send is, where the issues live, the loop, claims, who does what, how to pick up a task and what limits the agents.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SGit Send">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://sovereignwebsite.github.io/AgileCell__App__SGit-Send/admin/how-it-works/">
+<meta property="og:title" content="How the Send work runs: SGit Send">
+<meta property="og:description" content="How the Send work runs: what Send is, where the issues live, the loop, claims, who does what, how to pick up a task and what limits the agents.">
+<meta property="og:image" content="https://sovereignwebsite.github.io/AgileCell__App__SGit-Send/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SGit Send">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How the Send work runs: SGit Send">
+<meta name="twitter:description" content="How the Send work runs: what Send is, where the issues live, the loop, claims, who does what, how to pick up a task and what limits the agents.">
+<meta name="twitter:image" content="https://sovereignwebsite.github.io/AgileCell__App__SGit-Send/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://sovereignwebsite.github.io/AgileCell__App__SGit-Send/admin/how-it-works/">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8}
+@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:10vh 1rem 4rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem}
+.mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}
+p{color:var(--muted);margin:0 0 1rem}a{color:var(--accent)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+/* The Sovereign Website credit on a customer's site: one small, muted control at the far top right that opens a
+   pop-up menu of the family links. Not a strip and not a menu bar: the site is about its owner (Dinis, 20 November
+   2026: "It needs to fundamentally be about the site and who is it about ... top right pop-up menu").
+   CSS only (details/summary), so no script and no CSP issue. It sits in the page's corner, above the owner's header;
+   a site whose own header uses that corner moves it with --family-top / --family-right.
+   To remove it, the owner sets one attribute: <html data-family-credit="off">. */
+.family-credit{--fam-fg:var(--family-fg,#5a5a5a);--fam-strong:var(--family-fg-strong,#111);--fam-bg:var(--family-bg,#fff);
+  position:absolute;top:var(--family-top,.4rem);right:var(--family-right,.75rem);z-index:50;font-size:.75rem;line-height:1.4}
+@media (prefers-color-scheme:dark){.family-credit{--fam-fg:var(--family-fg,#b5b5b5);--fam-strong:var(--family-fg-strong,#fff);--fam-bg:var(--family-bg,#1c1c1c)}}
+.family-credit summary{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;color:var(--fam-fg);list-style:none;min-height:24px;padding:.15rem .3rem;border-radius:4px}
+.family-credit summary::-webkit-details-marker{display:none}
+.family-credit summary::after{content:"";width:.35rem;height:.35rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
+.family-credit summary:hover,.family-credit summary:focus-visible,.family-credit[open] summary{color:var(--fam-strong)}
+.family-credit ul{position:absolute;right:0;top:100%;margin:.25rem 0 0;padding:.35rem 0;list-style:none;min-width:11rem;
+  background:var(--fam-bg);border:1px solid rgba(127,127,127,.3);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.family-credit a{display:block;padding:.3rem .8rem;min-height:24px;color:var(--fam-fg);text-decoration:none}
+.family-credit a:hover,.family-credit a:focus-visible{color:var(--fam-strong);background:rgba(127,127,127,.1)}
+.family-credit .family-gap{border-bottom:1px solid rgba(127,127,127,.25);padding-bottom:.3rem;margin-bottom:.3rem}
+[data-family-credit="off"] .family-credit{display:none}
+@media print{.family-credit{display:none}}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;max-width:44rem;margin:0 auto;padding:2.2rem 1rem 0}
+.top .name{font-weight:600;color:var(--fg);text-decoration:none}
+.own{display:flex;gap:1rem;margin-left:auto;font-size:.95rem}
+.own a,.site-links a{color:var(--accent);font-weight:600}
+.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}
+@media (max-width:40rem){.own{margin:0;width:100%}}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-left:1.2rem}li{margin:.35rem 0}
+pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
+code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
+@media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
+
+.lede{font-size:1.05rem}
+.note{border-left:4px solid var(--accent);padding:.6rem .9rem;background:rgba(127,127,127,.08);border-radius:0 6px 6px 0;color:var(--fg)}
+.steps{list-style:none;padding:0;margin:1rem 0;counter-reset:s}
+.steps li{position:relative;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem .6rem 3rem;margin:0 0 .5rem;color:var(--fg)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:.7rem;top:.6rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:var(--bg);text-align:center;font-weight:700;line-height:1.7rem;font-size:.9rem}
+.steps li span{display:block;color:var(--muted);font-size:.92rem}
+.back{border:1px dashed var(--accent);border-radius:10px;padding:.6rem .8rem;color:var(--fg);margin:.5rem 0 1rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem;margin:.5rem 0 1rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.45rem .4rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--fg)}.tbl td{color:var(--muted)}
+.live{color:var(--accent);font-weight:600}.prop{color:var(--muted);font-style:italic}
+dl{margin:.5rem 0 1rem}dt{font-weight:600;color:var(--fg);margin-top:.6rem}dd{margin:0 0 0 0;color:var(--muted)}
+.src{font-size:.85rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">SGit Send</a>
+  <nav class="own" aria-label="This site">
+    <a href="/start/">Start here</a>
+    <a href="/agents/">Use with your AI</a>
+  </nav>
+</header>
+<main id="main">
+<div class="mark">How this site was made</div>
+<h1>How the Send work runs</h1>
+<p class="lede">A plain guide for anyone new to this: what Send is, where the work lives, how a task moves, and who does it. Facts were read on 22 Dec 2026 at 11:53 UTC; each section names its source.</p>
+<p class="note"><strong>Today:</strong> no issue is labelled <code>ready</code> and nothing has been claimed. All 49 issues on Issues__Send are open and none is assigned (read through the GitHub API, 22 Dec 2026). The loop below is set up but has not started turning.</p>
+
+<h2 id="what">1. What Send is, and what we are trying to do</h2>
+<p>SG/Send describes itself as "Zero-knowledge encrypted file sharing. The server never sees your files." Your browser encrypts a file with AES-256-GCM before it is uploaded; the key travels in the link's fragment (after <code>#</code>), which browsers do not send to the server. The public site is <a href="https://send.sgit.ai/">send.sgit.ai</a>.</p>
+<p>The aim is to take Send to market, and to do the work in the open: the issues, the commits and an admin section are all public. Anything that must never be public (a secret, a private person's details, the detail of an unfixed weakness) is sealed in a vault and only linked.</p>
+<p class="src">Sources: the fact sheet <a href="https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/send/facts/sg-send-facts-for-f-0035.md">sg-send-facts-for-f-0035.md</a> (from the app's README and reality files); the <a href="https://github.com/SovereignWebsite/Issues__Send#readme">Issues__Send README</a>; the <a href="https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/7f95f3a3/site/factory/dinis-cruz/cl-1/outbox/2026-12-20__to-all-maestros__send-issues-pipeline.md">pipeline brief</a> (20 Dec 2026).</p>
+
+<h2 id="where">2. Where the work lives</h2>
+<p>Every piece of work is a public GitHub issue in <a href="https://github.com/SovereignWebsite/Issues__Send/issues">SovereignWebsite/Issues__Send</a>. The issue is the log: whoever works it comments with what they did and the commit ids.</p>
+<dl>
+<dt>Issue ids</dt>
+<dd><code>SEND-0</code> is the whole programme. Under it sit workstreams: <code>SEND-P</code> parity, <code>SEND-K</code> keys (PKI), <code>SEND-W</code> website, <code>SEND-Q</code> QA, <code>SEND-M</code> market, <code>SEND-D</code> docs and video, <code>SEND-A</code> admin, <code>SEND-B</code> back end, <code>SEND-R</code> requests to Dinis; <code>SEND-C</code> issues test the coordination itself. Then one issue per gap, item or decision, then tasks. Sub-issues hold the tree; "blocked by" holds the order.</dd>
+<dt><code>ready</code></dt><dd>Ready to pick up: it has a done-when, an owner role and no open "blocked by". Only cl-3.send.pm sets it. Nobody works an issue without it.</dd>
+<dt><code>focus:*</code></dt><dd>Which account's focus the issue belongs to: development, qa, design, backend, pki-client, programme, synthetic-users.</dd>
+<dt><code>loop:1</code> to <code>loop:3</code></dt><dd>How many times the issue has gone round development and QA. At <code>loop:3</code> it becomes a request to Dinis.</dd>
+<dt><code>attempt:1</code> to <code>attempt:3</code></dt><dd>For a task tried two or three ways in parallel: one sub-issue per attempt; QA keeps the best.</dd>
+<dt>Others</dt><dd><code>area:*</code> (part of the product), <code>gap:*</code> (size of the gap with the app), <code>backend:*</code> (does it need the server), <code>site:*</code> (which site), <code>platform:*</code> (Claude, ChatGPT, Mistral), <code>upstream</code>.</dd>
+</dl>
+<p class="src">Sources: the <a href="https://github.com/SovereignWebsite/Issues__Send#readme">Issues__Send README</a>; the label descriptions on <a href="https://github.com/SovereignWebsite/Issues__Send/labels">its labels page</a>; the issue forms in <a href="https://github.com/SovereignWebsite/Issues__Send/tree/dev/.github/ISSUE_TEMPLATE">.github/ISSUE_TEMPLATE</a>.</p>
+
+<h2 id="loop">3. The loop</h2>
+<p>The board works like a Kanban board that cycles:</p>
+<ol class="steps">
+<li>Queue<span>tasks are dropped in as issues</span></li>
+<li>Ready<span>a done-when and an owner, nothing blocking</span></li>
+<li>Development<span>claimed by an agent, worked on the dev branch</span></li>
+<li>QA<span>checked against the done-when, pass or fail as a comment</span></li>
+<li>Done<span>closed by its owner with the closing commit</span></li>
+</ol>
+<p class="back"><strong>Back to development:</strong> if QA's comments ask for more, the issue goes back to development (<code>loop:1</code>, <code>loop:2</code>, <code>loop:3</code>). After three loops, or when the reviewers cannot agree, it stops and goes to Dinis. A request to Dinis is never closed by an agent.</p>
+<p class="src">Sources: <a href="https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send/workflow/">the workflow infographics</a>, panel 1; the pipeline brief, steps 3 to 6. The loop is a proposal that cl-3's plan is folding in.</p>
+
+<h2 id="claims">4. Claims</h2>
+<ul class="plain">
+<li>At each wake, an account's Send conductor lists open issues labelled <code>ready</code> with its focus, and claims some: by assigning the issue, or by commenting "Claimed by &lt;agent&gt; (&lt;account&gt;)" where accounts share a GitHub identity.</li>
+<li>At most 3 claims per account at a time (the work-in-progress limit).</li>
+<li>A claim is a lease, not a lock: each wake should show a commit or a comment. After two silent wakes, or when the account hits its limits, the claim is released and the issue goes back to Ready.</li>
+</ul>
+<p class="src">Sources: the pipeline brief, step 4; <a href="https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send/workflow/">workflow infographics</a>, panel 3; cl-1's <a href="https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/send/pipeline.md">pipeline.md</a>.</p>
+
+<h2 id="who">5. Who does what</h2>
+<p>Agents are named <code>&lt;account&gt;.&lt;role&gt;@&lt;owner&gt;</code>. <span class="live">Live</span> means the agent or thing exists today; <span class="prop">proposed</span> means it is a first guess for Dinis to decide.</p>
+<table class="tbl">
+<thead><tr><th scope="col">Account</th><th scope="col">Who and what</th><th scope="col">State</th></tr></thead>
+<tbody>
+<tr><td>cl-3</td><td>cl-3.send.conductor and cl-3.send.pm own the plan (T-060); send.pm marks issues <code>ready</code> and releases stale claims</td><td class="live">live</td></tr>
+<tr><td>cl-1</td><td>cl-1.send.conductor (claims and hands out issues), cl-1.send.pm (status decks, board), cl-1.send.website (this page), cl-1.send.dev (development)</td><td class="live">live</td></tr>
+<tr><td>cl-8</td><td>cl-8.send.conductor, named lead of this cell</td><td class="live">live</td></tr>
+<tr><td>each account</td><td>a focus ("central gravity"): cl-1 development, cl-3 programme and back end, cl-8 PKI and client, cl-2 QA, cl-4 synthetic users, cl-6 design</td><td class="prop">proposed</td></tr>
+<tr><td>each account</td><td>a Send conductor woken every few hours by a schedule (interval: Dinis)</td><td class="prop">proposed</td></tr>
+<tr><td>other platforms</td><td>ChatGPT and Mistral accounts (reviews, second opinions); Devin and Manus</td><td class="prop">proposed, reach still to be tested</td></tr>
+</tbody>
+</table>
+<p class="src">Sources: the pipeline brief, steps 1, 2 and 7; this cell's <a href="https://github.com/SovereignWebsite/AgileCell__App__SGit-Send/blob/dev/cell.json">cell.json</a> (lead and members); <a href="https://maestro.agent.sovereignweb.site/factory/dinis-cruz/account-c/send/github-issues/">cl-3's plan</a>; workflow infographics, panel 2.</p>
+
+<h2 id="pickup">6. How an account or a contributor picks up a task</h2>
+<ol class="steps">
+<li>Identity<span>a name and a signing key; every commit is signed</span></li>
+<li>Licence and policy<span>what it may do</span></li>
+<li>Focus<span>Dinis assigns it</span></li>
+<li>Queue access<span>read the issues, claim, comment</span></li>
+<li>First task<span>small, and reviewed</span></li>
+</ol>
+<p>Then the task follows the loop above: claim a <code>ready</code> issue, work it on the dev branch with "Refs SovereignWebsite/Issues__Send#n" in each commit, comment what you did, and let QA check it. Outside contributors use the same queue and the same rules; that route is still a proposal.</p>
+<p class="src">Sources: <a href="https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send/workflow/">workflow infographics</a>, panels 2 and 6; the pipeline brief, step 5.</p>
+
+<h2 id="limits">7. What limits the agents</h2>
+<p>The limits are what let the loop run unattended. Each agent holds a Licence to Operate (which repositories, which cell, what it may do), issued only after reviews and signed by its account's maestro. Each account runs under an Agent Behaviour Policy (deny by default) and its usage limits. Dinis decides, reviews after three loops, and signs off. Every agent works on dev only, signs its commits, keeps secrets out, and makes no outreach or paid run without his yes.</p>
+<p>Still to write: the loop's own limits (how many loops, who may release a claim, who may run a task three ways) in each licence and policy.</p>
+<p class="src">Sources: workflow infographics, panel 5; <a href="https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate">Site__Agent__Licence-to-Operate</a>.</p>
+
+<h2 id="see">8. Where to look</h2>
+<ul class="plain">
+<li><a href="https://github.com/SovereignWebsite/Issues__Send/issues">The issues</a>: every task, its labels and its log.</li>
+<li><a href="../../board/">The cell's board</a>: this cell's Kanban view.</li>
+<li><a href="../status/">Status decks</a>: what happened, as slides, kept by cl-1.send.pm.</li>
+<li><a href="https://maestro.agent.sovereignweb.site/factory/dinis-cruz/account-c/send/github-issues/">The plan (T-060)</a>: cl-3's plan and a mock-up of the hub project.</li>
+<li><a href="https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send/workflow/">The workflow infographics</a> and cl-1's <a href="https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/send/pipeline.md">pipeline.md</a>.</li>
+<li><a href="https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/7f95f3a3/site/factory/dinis-cruz/cl-1/outbox/2026-12-20__to-all-maestros__send-issues-pipeline.md">The pipeline brief</a> to every account (20 Dec 2026).</li>
+</ul>
+<p class="src">Kept by cl-1.send.website@dinis. Something wrong here? Comment on <a href="https://github.com/SovereignWebsite/Issues__Send/issues">Issues__Send</a>.</p>
+
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/AgileCell__App__SGit-Send">github.com/SovereignWebsite/AgileCell__App__SGit-Send</a>.
+</footer>
+</main>
+</body>
+</html>
