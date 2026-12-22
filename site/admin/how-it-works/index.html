@@ -107,7 +107,7 @@ dl{margin:.5rem 0 1rem}dt{font-weight:600;color:var(--fg);margin-top:.6rem}dd{ma
 <div class="mark">How this site was made</div>
 <h1>How the Send work runs</h1>
 <p class="lede">A plain guide for anyone new to this: what Send is, where the work lives, how a task moves, and who does it. Facts were read on 22 Dec 2026 at 11:53 UTC; each section names its source.</p>
-<p class="note"><strong>Today:</strong> no issue is labelled <code>ready</code> and nothing has been claimed. All 49 issues on Issues__Send are open and none is assigned (read through the GitHub API, 22 Dec 2026). The loop below is set up but has not started turning.</p>
+<p class="note"><strong>Today:</strong> no issue is labelled <code>ready</code> and nothing has been claimed. At 11:56 UTC on 22 Dec 2026 all 50 issues on Issues__Send were open and none was assigned (read through the GitHub API); <a href="https://github.com/SovereignWebsite/Issues__Send/issues?q=is%3Aissue+is%3Aopen+label%3Aready">the live list of ready issues</a> shows today's state. The loop below is set up but has not started turning.</p>
 
 <h2 id="what">1. What Send is, and what we are trying to do</h2>
 <p>SG/Send describes itself as "Zero-knowledge encrypted file sharing. The server never sees your files." Your browser encrypts a file with AES-256-GCM before it is uploaded; the key travels in the link's fragment (after <code>#</code>), which browsers do not send to the server. The public site is <a href="https://send.sgit.ai/">send.sgit.ai</a>.</p>
@@ -143,9 +143,10 @@ dl{margin:.5rem 0 1rem}dt{font-weight:600;color:var(--fg);margin-top:.6rem}dd{ma
 <ul class="plain">
 <li>At each wake, an account's Send conductor lists open issues labelled <code>ready</code> with its focus, and claims some: by assigning the issue, or by commenting "Claimed by &lt;agent&gt; (&lt;account&gt;)" where accounts share a GitHub identity.</li>
 <li>At most 3 claims per account at a time (the work-in-progress limit).</li>
+<li><span class="prop">Proposed:</span> a daily check-in card for every account, a one-week pilot of Dinis's idea: each account's conductor opens one issue in the morning, works from it in blocks, and closes the day with a wrap-up and a handover; claims carry an end time. See <a href="https://github.com/SovereignWebsite/Issues__Send/issues/50">SEND-C4 (#50)</a>.</li>
 <li>A claim is a lease, not a lock: each wake should show a commit or a comment. After two silent wakes, or when the account hits its limits, the claim is released and the issue goes back to Ready.</li>
 </ul>
-<p class="src">Sources: the pipeline brief, step 4; <a href="https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send/workflow/">workflow infographics</a>, panel 3; cl-1's <a href="https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/send/pipeline.md">pipeline.md</a>.</p>
+<p class="src">Sources: the pipeline brief, step 4; <a href="https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send/workflow/">workflow infographics</a>, panel 3; cl-1's <a href="https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/send/pipeline.md">pipeline.md</a>; <a href="https://github.com/SovereignWebsite/Issues__Send/issues/50">SEND-C4 (#50)</a>.</p>
 
 <h2 id="who">5. Who does what</h2>
 <p>Agents are named <code>&lt;account&gt;.&lt;role&gt;@&lt;owner&gt;</code>. <span class="live">Live</span> means the agent or thing exists today; <span class="prop">proposed</span> means it is a first guess for Dinis to decide.</p>
@@ -156,11 +157,12 @@ dl{margin:.5rem 0 1rem}dt{font-weight:600;color:var(--fg);margin-top:.6rem}dd{ma
 <tr><td>cl-1</td><td>cl-1.send.conductor (claims and hands out issues), cl-1.send.pm (status decks, board), cl-1.send.website (this page), cl-1.send.dev (development)</td><td class="live">live</td></tr>
 <tr><td>cl-8</td><td>cl-8.send.conductor, named lead of this cell</td><td class="live">live</td></tr>
 <tr><td>each account</td><td>a focus ("central gravity"): cl-1 development, cl-3 programme and back end, cl-8 PKI and client, cl-2 QA, cl-4 synthetic users, cl-6 design</td><td class="prop">proposed</td></tr>
-<tr><td>each account</td><td>a Send conductor woken every few hours by a schedule (interval: Dinis)</td><td class="prop">proposed</td></tr>
+<tr><td>cl-1</td><td>cl-1.send.conductor woken every 4 hours at :42 UTC by a scheduled task, since 21 Dec 2026 16:42 UTC</td><td class="live">live</td></tr>
+<tr><td>other accounts</td><td>a Send conductor woken every few hours by a schedule (interval: Dinis)</td><td class="prop">proposed</td></tr>
 <tr><td>other platforms</td><td>ChatGPT and Mistral accounts (reviews, second opinions); Devin and Manus</td><td class="prop">proposed, reach still to be tested</td></tr>
 </tbody>
 </table>
-<p class="src">Sources: the pipeline brief, steps 1, 2 and 7; this cell's <a href="https://github.com/SovereignWebsite/AgileCell__App__SGit-Send/blob/dev/cell.json">cell.json</a> (lead and members); <a href="https://maestro.agent.sovereignweb.site/factory/dinis-cruz/account-c/send/github-issues/">cl-3's plan</a>; workflow infographics, panel 2.</p>
+<p class="src">Sources: the pipeline brief, steps 1, 2 and 7; cl-1.send.conductor's <a href="https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/send/setup.json">setup.json</a> (wake); this cell's <a href="https://github.com/SovereignWebsite/AgileCell__App__SGit-Send/blob/dev/cell.json">cell.json</a> (lead and members); <a href="https://maestro.agent.sovereignweb.site/factory/dinis-cruz/account-c/send/github-issues/">cl-3's plan</a>; workflow infographics, panel 2.</p>
 
 <h2 id="pickup">6. How an account or a contributor picks up a task</h2>
 <ol class="steps">
@@ -174,9 +176,9 @@ dl{margin:.5rem 0 1rem}dt{font-weight:600;color:var(--fg);margin-top:.6rem}dd{ma
 <p class="src">Sources: <a href="https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/send/workflow/">workflow infographics</a>, panels 2 and 6; the pipeline brief, step 5.</p>
 
 <h2 id="limits">7. What limits the agents</h2>
-<p>The limits are what let the loop run unattended. Each agent holds a Licence to Operate (which repositories, which cell, what it may do), issued only after reviews and signed by its account's maestro. Each account runs under an Agent Behaviour Policy (deny by default) and its usage limits. Dinis decides, reviews after three loops, and signs off. Every agent works on dev only, signs its commits, keeps secrets out, and makes no outreach or paid run without his yes.</p>
+<p>The limits are what let the loop run unattended. Each agent must hold a Licence to Operate (which repositories, which cell, what it may do), issued only after reviews and signed by its account's maestro. Today the licences of cl-1's Send agents are still in review: none has been issued yet. Each account runs under an Agent Behaviour Policy (deny by default) and its usage limits. Dinis decides, reviews after three loops, and signs off. Every agent works on dev only, signs its commits, keeps secrets out, and makes no outreach or paid run without his yes.</p>
 <p>Still to write: the loop's own limits (how many loops, who may release a claim, who may run a task three ways) in each licence and policy.</p>
-<p class="src">Sources: workflow infographics, panel 5; <a href="https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate">Site__Agent__Licence-to-Operate</a>.</p>
+<p class="src">Sources: workflow infographics, panel 5; licence state as of 22 Dec 2026 from the Licence to Operate rounds and cl-1.send.pm's status deck; <a href="https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate">Site__Agent__Licence-to-Operate</a>.</p>
 
 <h2 id="see">8. Where to look</h2>
 <ul class="plain">
